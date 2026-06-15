@@ -1,16 +1,51 @@
-# React + Vite
+# Memory Orbs
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive Three.js scene with two worlds you can fly between.
 
-Currently, two official plugins are available:
+## Worlds
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Current World** — a moody, foggy island with floating orbs that glow when you hover over them and play video on click.
 
-## React Compiler
+**Happy World** — a bright, kiddy-land island with rainbow orbs, sparkles, candy trees, lollipops, a glowing sun, and a daily quote card powered by [ZenQuotes](https://zenquotes.io).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Switching worlds triggers a 3-second camera flight animation that carries you from one island to the other.
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Procedural decorations (clouds, trees, lollipops, sky dome) built entirely in Three.js
+- Smooth palette crossfade between world themes
+- Orbs bounce, glow, and cycle through rainbow colors in the happy world
+- Quote card fetches an inspirational quote from ZenQuotes, with a loading spinner, refresh button, and open/close toggle
+- MCP server wired to ZenQuotes for use with Claude Code
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173).
+
+## Project structure
+
+```
+src/
+  three/scene.js     # All Three.js scene logic — worlds, orbs, camera flight
+  App.jsx            # Root — world state, controls
+  SceneCanvas.jsx    # Canvas mount + animation loop
+  QuoteCard.jsx      # ZenQuotes quote card UI
+  WorldToggle.jsx    # World-switcher button
+api/
+  quote.js           # Vercel serverless proxy for ZenQuotes (avoids CORS)
+mcp-server/
+  index.js           # MCP server exposing ZenQuotes tools to Claude Code
+```
+
+## Deployment
+
+Deploys to Vercel out of the box — `api/quote.js` is picked up as a serverless function automatically.
+
+```bash
+npx vite build
+```
